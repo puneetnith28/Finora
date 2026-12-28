@@ -1,0 +1,16 @@
+version: 1
+
+environment:
+  packages: [nodejs-22, npm, git]
+
+checks:
+  rollback:
+    description: The code before this change can still save records written by the code after it.
+    timeout: 15m
+    network:
+      # Only package registries. BackSafe never needs a database.
+      egress: [registry.npmjs.org, registry.yarnpkg.com]
+    vars:
+      # The label `backsafe:accept` turns a failure into a warning.
+      BACKSAFE_LABELS: "${{ context.github.pull_request.labels }}"
+    script: node .chainguard/backsafe/backsafe.js
