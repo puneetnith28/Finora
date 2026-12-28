@@ -1,0 +1,7 @@
+{
+  "name": "orders-api",
+  "private": true,
+  "dependencies": {
+    "mongoose": "9.13.7"
+  }
+}
